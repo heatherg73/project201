@@ -1,0 +1,176 @@
+/* Make everything size fluid and predictable */
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+body { margin: 0; line-height: 1.5; font-family:Verdana, Geneva, Tahoma, sans-serif;}
+
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);
+}
+
+#container {
+    position: relative;
+    height: 700px;
+    background: linear-gradient(180.43deg,
+            rgba(0, 0, 0, 0.6) 0%,
+            rgba(0, 0, 0, 0.8) 100%),
+        url("images/top-skyline-mountains.png") center / cover no-repeat;
+}
+/* header/nav*/
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 3vw, 24px);
+    margin-left: 0;
+    margin-right: 0;
+    /* remove fixed 500px margins */
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(12px, 2vw, 24px);
+}
+
+.navigation a {
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(14px, 1.6vw, 18px);
+}
+
+/* Top HERO section */
+#container {
+    min-height: min(80vh, 800px);
+    /* was fixed 700px */
+    background: linear-gradient(180deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, .8)),
+        url("images/top-skyline-mountains.png") center/cover no-repeat;
+    display: grid;
+    place-items: center start;
+    padding: clamp(24px, 6vw, 72px);
+}
+
+hr {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a:hover {
+    text-decoration: underline red;
+    color: white;
+}
+
+hr {
+    width: 1620px;
+    position: relative;
+}
+
+.hero-content h1 {
+    position: static;
+    /* remove absolute positioning */
+    font-size: clamp(32px, 7vw, 80px);
+    margin: 0 0 12px 0;
+}
+
+.hero-content p {
+    position: static;
+    max-width: 50ch;
+    margin: 0;
+}
+/* TOURS grid */
+#container-2 {
+    margin: clamp(24px, 6vw, 80px) auto;
+    height: auto;
+    text-align: center;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: clamp(12px, 2.5vw, 24px);
+}
+
+.item {
+    position: relative;
+    min-height: 320px;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.item1,
+.item2,
+.item3,
+.item4 {
+    width: auto;
+    height: auto;
+}
+
+/* remove fixed 300x449px */
+.item4 {
+    /* remove grid-column-start:4; just let it flow */
+}
+
+.item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .9), rgba(0, 0, 0, 0));
+}
+
+.item_content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    text-align: center;
+    font-weight: 900;
+    font-size: clamp(16px, 2vw, 22px);
+}
+
+/*Bottom Section */
+#container-3 {
+    min-height: min(70vh, 720px);
+    background: linear-gradient(180deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, .8)),
+        url("images/bottom_road.png") center/cover no-repeat;
+    padding: clamp(24px, 6vw, 72px);
+}
+
+.hero-content-3 h1 {
+    position: static;
+    font-size: clamp(28px, 6.5vw, 70px);
+    max-width: 22ch;
+    margin: 0 0 16px 0;
+}
+
+.hero-content-3 p {
+    position: static;
+    max-width: 48ch;
+    margin: 0 0 clamp(16px, 3vw, 24px);
+}
+
+.social {
+    position: static;
+    margin-top: 8px;
+}
+
+/*small screens */
+@media (max-width: 420px) {
+    #grid {
+        grid-template-columns: 1fr;
+    }
+
+    #container {
+        place-items: center;
+        text-align: center;
+    }
+
+    .hero-content p {
+        margin-inline: auto;
+    }
+}
